@@ -240,4 +240,47 @@ MLX execution will occur on the host only when:
 decision = "pass"
 
 
+## tensor_overhead.py — Integrity Overhead & Throughput Analysis
 
+tensor_overhead.py measures the cryptographic overhead introduced by ArrayArmor/TensorGuard when hashing tensors of various shapes and sizes.
+
+This script is model-agnostic and simulates real-world tensor shapes derived from NLP and vision models.
+
+It answers:
+•	How large is the integrity record compared to raw tensor size?
+•	What is the inflation ratio?
+•	How long does hashing take?
+•	What is the hash throughput (Gbps)?
+•	How does performance scale across tensor dimensions?
+
+Purpose
+ArrayArmor enforces tensor memory integrity by hashing canonical tensor bytes before and after untrusted memory exposure.
+
+This script quantifies:
+•	Raw tensor size
+•	Protected record size
+•	Hash algorithm bit strength
+•	Hash latency (ns)
+•	Hash throughput (Gbps)
+•	Integrity inflation ratio
+
+This allows empirical measurement of security overhead vs tensor size.
+
+Built-In Tensor Profiles
+
+The script includes model-derived, model-agnostic tensor shapes representative of real ML workloads:
+
+| Profile | Description | Shape |
+|----------|-------------|--------|
+| `bert_768` | BERT-base embedding vector | (768,) |
+| `bert_1024` | BERT-large embedding vector | (1024,) |
+| `bert_seq_128x768` | BERT token sequence | (128, 768) |
+| `vision_2048` | Vision backbone feature vector | (2048,) |
+| `custom` | User-defined tensor | Any shape |
+
+All tensors use `float32` to model realistic accelerator memory representations.
+
+## ▶ Running the Measurement
+
+From the project root:
+python3 tensor_overhead.py
