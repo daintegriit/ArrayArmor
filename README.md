@@ -46,9 +46,8 @@ Kernel = parallel execution unit
 NPU container = integrity admission gate
 ArrayArmor = cryptographic memory boundary enforcement
 
-##################################################################################################
 ## ArrayArmor System Overview
-##################################################################################################
+
 ArrayArmor is a deterministic tensor integrity.
 
 It hashes the canonical memory bytes of a tensor:
@@ -96,9 +95,8 @@ It:
 
 The CPU does not execute accelerator kernels.
 
-##################################################################################################
 ## MEMORY (ArrayArmorMEMORY)
-##################################################################################################
+
 Runs inside Docker
 
 Models the untrusted memory boundary.
@@ -112,9 +110,9 @@ It:
 
 This simulates real accelerator memory pipelines where memory is shared but not verified.
 
-##################################################################################################
+
 ## NPU (ArrayArmorNPU)
-##################################################################################################
+
 Runs inside Docker
 
 Represents the accelerator admission boundary.
@@ -131,9 +129,8 @@ The NPU container enforces integrity policy only.
 
 It mirrors real accelerator execution pipelines where integrity validation is not performed by the accelerator hardware itself.
 
-##################################################################################################
 ## MLX execution (accelerator path)
-##################################################################################################
+
 Runs on the host, not in Docker
 
 •	Executes kernels on Apple silicon accelerators
@@ -147,9 +144,9 @@ All integrity modeling occurs inside Docker for portability, while real accelera
 Execution Path:
 CPU → Memory → NPU (decision only) → Host MLX (if allowed)
 
-##################################################################################################
+
 ## run_experiment.py
-##################################################################################################
+
 This script orchestrates controlled experiments across the full pipeline.
 
 It:
@@ -168,7 +165,6 @@ This enables measurement of:
 • Recovery latency
 • Integrity enforcement correctness
 
-##################################################################################################
 
 ## Configuration & Experiment Settings
 
@@ -222,7 +218,6 @@ Execution Path:
 
 CPU → Memory → NPU (admission decision) → Host MLX (execution if allowed)
 
-##################################################################################################
 
 ## Quick Start From Terminal 
 
