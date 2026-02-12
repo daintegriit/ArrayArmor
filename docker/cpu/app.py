@@ -27,8 +27,6 @@ def health():
 # ==================================================
 # SOFT / HARD REJECT (NO LOGGING — RETURNS ONLY)
 # ==================================================
-# NOTE: We keep our structure, but we MUST accept hash_time_s
-# because our code passes it in multiple places (that was the crash).
 def _soft_reject(
     experiment_id,
     timestamp,
@@ -116,8 +114,7 @@ def process_tensor(payload: dict):
     # ---------------------------
     # Layer 3: Memory
     # ---------------------------
-    # IMPORTANT: keep our fields exactly, but request base64 transport
-    # so IEEE NaN/Inf bytes do not break JSON.
+
     memory_payload = {
         "tensor": arr.tolist(),
         "simulate_rowhammer": simulate_rowhammer,
@@ -128,7 +125,6 @@ def process_tensor(payload: dict):
         "h0": h0,
         "hash_algo": hash_algo,
 
-        # NEW (non-breaking): ask memory to return raw bytes in base64
         "return_b64": True,
     }
 
@@ -188,7 +184,6 @@ def process_tensor(payload: dict):
             )
             return resp
     else:
-        # fallback legacy path
         tensor_after_memory = memory_result.get("tensor_after_memory")
 
     if tensor_after_memory is None:
