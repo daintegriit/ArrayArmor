@@ -280,7 +280,7 @@ The script includes model-derived, model-agnostic tensor shapes representative o
 
 All tensors use `float32` to model realistic accelerator memory representations.
 
-## ▶ Running the Measurement
+Running the Measurement
 
 From the project root:
 python3 tensor_overhead.py
